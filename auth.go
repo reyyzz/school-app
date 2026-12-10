@@ -32,7 +32,7 @@ func newToken() string {
 	return hex.EncodeToString(b)
 }
 
-func startSession(w http.ResponseWriter, s Session) {
+func startSession(w http.ResponseWriter, s Session) Session {
 	token := newToken()
 	sessionsMu.Lock()
 	sessions[token] = s
@@ -45,6 +45,7 @@ func startSession(w http.ResponseWriter, s Session) {
 		HttpOnly: true, // JavaScript cannot read the cookie
 		SameSite: http.SameSiteLaxMode,
 	})
+	return s
 }
 
 func endSession(w http.ResponseWriter, r *http.Request) {
