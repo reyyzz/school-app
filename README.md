@@ -28,7 +28,7 @@ Set `SECURE_COOKIES=1` when serving over HTTPS.
 | `GET /api/students` | logged in | 200 | 401 |
 | `GET /api/students/{id}` | logged in | 200 | 400, 401, 404 |
 | `POST /api/students` | logged in | 201 + `Location` | 400, 401, 403, 413, 422 |
-| `PUT /api/students/{id}` | logged in | 200 | 400, 401, 403, 404, 422 |
+| `PUT /api/students/{id}` | logged in | 200 | 400, 401, 403, 404, 413, 422 |
 | `DELETE /api/students/{id}` | **admin** | 204 | 400, 401, 403, 404 |
 
 Every error has the same shape: `{"error": "..."}`. 401 = "who are you?", 403 = "you may not",
