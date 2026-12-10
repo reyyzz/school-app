@@ -21,6 +21,7 @@
                             <div class="alert alert-danger py-2">{{.Error}}</div>
                         {{end}}
                         <form method="POST" action="/create">
+                            <input type="hidden" name="csrf" value="{{.User.CSRF}}">
                             <div class="mb-3">
                                 <label for="nim" class="form-label">NIM</label>
                                 <input type="text" class="form-control" id="nim" name="nim" value="{{.Form.NIM}}" required>

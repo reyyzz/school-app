@@ -160,7 +160,7 @@ func editHandler(w http.ResponseWriter, r *http.Request, s Session) {
 }
 
 func deleteHandler(w http.ResponseWriter, r *http.Request, s Session) {
-	id, _ := strconv.Atoi(r.URL.Query().Get("id")) // from the address
+	id, _ := strconv.Atoi(r.PostFormValue("id")) // from the POST body, not the address
 	if id > 0 {
 		if _, err := db.Exec("DELETE FROM students WHERE id = ?", id); err != nil {
 			log.Println(err)
